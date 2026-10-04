@@ -1,0 +1,2 @@
+![[PvP dt into macro.rep]]
+- it feels like im missing something and there is something punishable either through greed or agression. cuz it appears like even tho he builds cannons and gets DTs that do nothing and I am completely unhurt that we look to be quite even for some reason

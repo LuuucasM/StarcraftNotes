@@ -1,0 +1,2 @@
+![[PvZ hidden base.rep]]
+- here i saw no expansion by 2:45-3:00~ at the normal 3rd base location PLUS i got my zealots into the main and saw no hydra den or any sort of development which means i should have been able to guess that there was another hatch on the map but instead i just assume he was bad (i mean he sort of was but in this instance I was bad).

@@ -9,7 +9,7 @@ Link to game: https://www.youtube.com/live/P1wB0MdOkLY?si=VDiKEUpJEGBP4H_h&t=170
 
 Map: [[Octogon]]
 
-Player BO: [[12 Forge Nexus]]
+Player BO: [[Forge Nexus]]
 
 ### Game Build and Notes
 - When transffering to natural snow checks how many probes he has and transfers so that he has 10 in his main and the rest goes to the natural, and then he rallys his main nexus production to his natural until
