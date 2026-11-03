@@ -23,6 +23,7 @@ import argparse
 import ctypes
 from ctypes import wintypes
 import json
+import random
 import re
 import signal
 import sys
@@ -224,6 +225,9 @@ class Canvas:
 # Selector
 # ---------------------------------------------------------------------------
 
+RANDOM_LABEL = "Random"
+
+
 class Selector:
     def __init__(self, names):
         self.result = None
@@ -254,6 +258,7 @@ class Selector:
         scrollbar.pack(side="right", fill="y")
         self.listbox.config(yscrollcommand=scrollbar.set)
 
+        self.listbox.insert("end", RANDOM_LABEL)
         for name in self.names:
             self.listbox.insert("end", name)
 
@@ -268,9 +273,14 @@ class Selector:
 
     def select(self, _event=None):
         selection = self.listbox.curselection()
-        if selection:
-            self.result = self.names[selection[0]]
-            self.root.destroy()
+        if not selection:
+            return
+        index = selection[0]
+        if index == 0:
+            self.result = random.choice(self.names)
+        else:
+            self.result = self.names[index - 1]
+        self.root.destroy()
 
     def run(self):
         self.root.mainloop()
@@ -720,6 +730,8 @@ def main():
             for name in sorted(canvas.builds, key=str.casefold):
                 print(f"  {name}")
             return 1
+
+    print(f"Build: {build_name}", flush=True)
 
     # Let Ctrl+C in the console kill the overlay immediately.
     signal.signal(signal.SIGINT, signal.SIG_DFL)

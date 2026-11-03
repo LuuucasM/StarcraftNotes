@@ -1,0 +1,2 @@
+- when going nexus first vs hatch first you can do the gateway before the cannon
+	- like if you go nexus then forge then gate then cannon i think you can do...?

@@ -10,7 +10,7 @@ Link to game: https://vod.sooplive.com/player/199794715?change_second=13036
 
 Map: [[Octogon]]
 
-Player BO: [[Nexus first]]
+Player BO: [[content/Build Orders/PvT/12 Nexus first]]
 
 ### Game Build and Notes
 - When he finishes building his shuttle for DT drops he goes into obs right away and goes up to 3 obs

@@ -225,7 +225,7 @@
 		{"id":"3b049c0cbb012333","type":"text","text":"6:20 - goon range","x":343,"y":1200,"width":250,"height":60},
 		{"id":"8f59da4fd8228fc5","type":"text","text":"9:15 - gate 7","x":342,"y":1842,"width":250,"height":60},
 		{"id":"c308b89e6c9a1852","type":"text","text":"8:15 - gate 4","x":342,"y":1663,"width":250,"height":60},
-		{"id":"62c854057f24bed1","type":"text","text":"[[Nexus first]]","x":-16,"y":-520,"width":250,"height":60},
+		{"id":"62c854057f24bed1","type":"text","text":"[[content/Build Orders/PvT/12 Nexus first]]","x":-16,"y":-520,"width":250,"height":60},
 		{"id":"6a35ce0b128f5b49","type":"text","text":"8 - 0:49 - pylon 1 (in natural)","x":336,"y":-720,"width":264,"height":60},
 		{"id":"1d4e2c63c81569b2","type":"text","text":"8 - 0:46 - pylon 1","x":0,"y":-720,"width":250,"height":60},
 		{"id":"c2d713d8588529ea","type":"text","text":"finished","x":-17,"y":2585,"width":250,"height":60},

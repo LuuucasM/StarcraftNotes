@@ -10,7 +10,7 @@ Link to game: https://www.youtube.com/live/W00psOZ7GLE?si=jv_v_w1oKifpTEp6&t=772
 
 Map: [[Colorless Fate]]
 
-Player BO: [[12 nexus first]]
+Player BO: [[content/Build Orders/PvZ/12 nexus first]]
 
 ### Game Build and Notes
 - note snow stays quite defensive this game since i guess he took the quick 3rd he is just using the DT to check the bottom side of the map while he uses corsairs to check the top side around the main base where drops can happen. he is just playing slow and defensive

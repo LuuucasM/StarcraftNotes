@@ -119,7 +119,7 @@
 		{"id":"aad0048a11643bd6","type":"text","text":"6:37 - gate 2 + pylon 6","x":-917,"y":2473,"width":250,"height":60},
 		{"id":"47f001f48c4d4c15","type":"text","text":"7:01 -  zealot legs + pylon 7","x":-1218,"y":2470,"width":250,"height":60},
 		{"id":"393a0dc429c9ed2a","type":"text","text":"9:58 - nexus 3","x":346,"y":2514,"width":250,"height":60},
-		{"id":"c35dccf8d008de0d","type":"text","text":"[[12 nexus first]]","x":960,"y":320,"width":250,"height":60},
+		{"id":"c35dccf8d008de0d","type":"text","text":"[[content/Build Orders/PvZ/12 nexus first]]","x":960,"y":320,"width":250,"height":60},
 		{"id":"ca049f3a702d7d78","type":"text","text":"6:20 - zealot legs","x":-535,"y":2513,"width":250,"height":60},
 		{"id":"8d31adcd58c14a1c","type":"text","text":"5:11 - citadel","x":1007,"y":1679,"width":250,"height":60},
 		{"id":"1f8c189a9cceec5d","type":"text","text":"5:16 - cannon 2 (at wall)","x":1006,"y":1750,"width":250,"height":60},
