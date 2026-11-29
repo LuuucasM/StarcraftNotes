@@ -13,4 +13,4 @@ Map: [[Radeon]]
 Snow BO: [[content/Build Orders/PvZ/12 nexus first]]
 
 ### Game Build and Notes
-- 
+- Snow does not scout until after nexus so his timings are about 5 seconds faster than the scout variation

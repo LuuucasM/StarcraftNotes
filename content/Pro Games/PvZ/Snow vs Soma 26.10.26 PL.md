@@ -8,7 +8,7 @@ tags:
 ---
 Link to game: https://www.youtube.com/live/Wlf8bkBjp3U?si=4SXIbZvvTllKrGNT&t=9317
 
-Map: [[Octogon]]
+Map: [[Octagon]]
 
 Player BO: [[Forge Nexus]]
 

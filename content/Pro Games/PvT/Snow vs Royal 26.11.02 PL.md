@@ -15,6 +15,7 @@ Player BO: [[robo expand]]
 ### Game Build and Notes
 - he didnt scout until after assimilator
 - he did the thing where he puts 2 probes in gas and then uses the 16 pylon probe as the 3rd gas probe
+- When he builds the nexus he cancels his 3rd goon and gets the nexus right away at 4:17, and then queues up a new goon asap, and then probe asap after that
 - he builds a shuttle out of his robo immediately
 - transfers 8 workers
 - note he does not lost his zealot he initially builds, and with his shuttle he is able to have a reaver + 2 zealots
