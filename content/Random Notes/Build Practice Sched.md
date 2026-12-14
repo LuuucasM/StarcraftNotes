@@ -1,6 +1,0 @@
-8/3 - [[Snow vs Light 25.10.2 PL]]
-8/4 - [[Snow vs Mind 26.07.11 escore]]
-8/5 - [[Snow vs Ssak 25.10.2 PL]]
-8/6 - [[Rain vs Sharp 26.03.23 ASL21]]
-8/7 - [[Snow vs Ample 26.07.11 escore]]
-8/8 - [[Snow vs Light 25.11.7 PL]]

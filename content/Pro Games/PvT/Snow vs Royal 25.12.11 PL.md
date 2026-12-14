@@ -10,7 +10,9 @@ Link to game: https://www.youtube.com/live/y9Px0BZIvOg?si=58MGgwAlb91luCAU&t=536
 
 Map: [[Dominator]]
 
-Snow BO: [[25 nexus no range]]
+Snow BO: [[25 nexus]]
+
+Mid Game Strategy: [[dt arbiter]]
 
 ### Game Build and Notes
 ![[Pasted image 20251214133427.png]]

@@ -5,6 +5,8 @@ tags:
   - Ample
   - PvT
   - MidGame
+  - EarlyZealot
+  - GasSteal
 ---
 Link to game: https://www.youtube.com/live/TEse5LhOZDY?si=d2c4ytkIzl5dQ8FX&t=5378
 

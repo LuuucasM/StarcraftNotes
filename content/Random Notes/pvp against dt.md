@@ -1,0 +1,2 @@
+#PvP #DarkTemplar 
+- I think 3gate robo kind of down smashes this build but if we are doing an expand build like 1gate robo expand then we can even go 3rd nexus before building a reaver. just keep building out of the 1 gate and go up to 3 observers, 1 to scout the enemy, one for nat, and one for 3rd base, and then start reaver and add on additional gates

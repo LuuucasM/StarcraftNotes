@@ -10,7 +10,7 @@ Link to game: https://www.youtube.com/live/TEse5LhOZDY?si=NX8vPIeWZBR8ff_l&t=346
 
 Map: [[Neo Sylphid]]
 
-Player BO: [[22 nexus no range]]
+Player BO: [[22 nexus]]
 
 ### Game Build and Notes
 - [[GAME NOTES TODO]]

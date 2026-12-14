@@ -20,6 +20,7 @@ can draw on top of an exclusive-fullscreen game.
 from __future__ import annotations
 
 import argparse
+import colorsys
 import ctypes
 from ctypes import wintypes
 import json
@@ -46,10 +47,38 @@ ALPHA = 160           # 0..255 opacity of the whole overlay
 BG_COLOR = 0x00101010    # 0x00BBGGRR
 TEXT_COLOR = 0x00F0F0F0  # 0x00BBGGRR
 
+# Canvas group colour -> matchup. Obsidian's preset colours are stored as
+# "1".."6": 1 red, 2 orange, 3 yellow, 4 green, 5 cyan/blue, 6 purple.
+MATCHUP_COLORS = {"3": "PvP", "5": "PvT", "1": "PvZ"}
+MATCHUP_ORDER = ["PvP", "PvT", "PvZ"]
+OTHER = "Other"          # builds not inside a red/yellow/blue group
+NO_GROUP = "(no group)"  # builds not inside any named group
+
 
 # ---------------------------------------------------------------------------
 # Canvas parsing
 # ---------------------------------------------------------------------------
+
+def color_to_matchup(color) -> str | None:
+    """Canvas colour (preset "1".."6" or "#rrggbb") -> PvP / PvT / PvZ."""
+    if not color:
+        return None
+    color = str(color).strip()
+    if color in MATCHUP_COLORS:
+        return MATCHUP_COLORS[color]
+    match = re.fullmatch(r"#?([0-9a-fA-F]{6})", color)
+    if not match:
+        return None
+    r, g, b = (int(match.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hue = colorsys.rgb_to_hsv(r, g, b)[0] * 360
+    if hue < 25 or hue >= 330:
+        return MATCHUP_COLORS["1"]     # red
+    if 40 <= hue < 75:
+        return MATCHUP_COLORS["3"]     # yellow
+    if 170 <= hue < 260:
+        return MATCHUP_COLORS["5"]     # blue
+    return None
+
 
 def link_name(text: str) -> str | None:
     """'[[Name]]' or '[[path/to/note|Name]]' -> 'Name', anything else -> None."""
@@ -120,17 +149,31 @@ class Canvas:
                 self.incoming[best[1]].append(tail)
                 heads.remove(best[1])
 
-    def _group_label(self, node_id) -> str:
+    def _groups_of(self, node_id):
+        """Groups containing the node's centre, smallest (innermost) first."""
         node = self.nodes[node_id]
-        x, y = node.get("x", 0), node.get("y", 0)
+        cx = node.get("x", 0) + node.get("width", 0) / 2
+        cy = node.get("y", 0) + node.get("height", 0) / 2
+        found = []
         for group in self.nodes.values():
             if group.get("type") != "group":
                 continue
             gx, gy = group.get("x", 0), group.get("y", 0)
-            if (gx <= x <= gx + group.get("width", 0)
-                    and gy <= y <= gy + group.get("height", 0)):
-                return group.get("label", "").strip()
-        return ""
+            gw, gh = group.get("width", 0), group.get("height", 0)
+            if gx <= cx <= gx + gw and gy <= cy <= gy + gh:
+                found.append((gw * gh, group))
+        return [g for _, g in sorted(found, key=lambda t: t[0])]
+
+    def _group_label(self, node_id) -> str:
+        groups = self._groups_of(node_id)
+        return groups[0].get("label", "").strip() if groups else ""
+
+    def _matchup(self, node_id) -> str:
+        for group in self._groups_of(node_id):
+            matchup = color_to_matchup(group.get("color"))
+            if matchup:
+                return matchup
+        return OTHER
 
     def _first_step(self, link_id):
         """The step a [[Build Name]] node is attached to."""
@@ -161,6 +204,9 @@ class Canvas:
 
         counts = Counter(name for name, _, _ in found)
         builds = {}
+        self.matchups = {}                         # build name -> PvP/PvT/PvZ
+        self.groups = {}                           # build name -> group label
+        self.display = {}                          # build name -> name shown in list
         for name, link_id, start in found:
             key = name
             if counts[name] > 1:
@@ -173,7 +219,30 @@ class Canvas:
                 key = f"{base} #{n}"
                 n += 1
             builds[key] = start
+            self.matchups[key] = self._matchup(link_id)
+            group = self._group_label(link_id)
+            self.groups[key] = group or NO_GROUP
+            # The group is already the heading, so drop it from the shown name.
+            suffix = f" ({group})"
+            self.display[key] = key[:-len(suffix)] if group and key.endswith(suffix) else key
         return builds
+
+    def tree(self):
+        """
+        {matchup: {group: [build names]}}, everything sorted,
+        matchups in MATCHUP_ORDER, empty ones left out.
+        """
+        tree = defaultdict(lambda: defaultdict(list))
+        for name in self.builds:
+            tree[self.matchups[name]][self.groups[name]].append(name)
+        order = MATCHUP_ORDER + sorted(set(tree) - set(MATCHUP_ORDER))
+        return {
+            m: {
+                g: sorted(tree[m][g], key=lambda n: self.display[n].casefold())
+                for g in sorted(tree[m], key=lambda g: (g == NO_GROUP, g.casefold()))
+            }
+            for m in order if tree.get(m)
+        }
 
     # -- build order -------------------------------------------------------
 
@@ -226,16 +295,25 @@ class Canvas:
 # ---------------------------------------------------------------------------
 
 RANDOM_LABEL = "Random"
+HEADER_COLORS = {"PvP": "#b58900", "PvT": "#1f6fb2", "PvZ": "#c0392b"}
+
+
+def pick_random(tree):
+    """Random matchup, then a random group in it, then a random build in that."""
+    matchup = random.choice(list(tree))
+    group = random.choice(list(tree[matchup]))
+    return random.choice(tree[matchup][group])
 
 
 class Selector:
-    def __init__(self, names):
+    def __init__(self, tree, display):
         self.result = None
-        self.names = sorted(names, key=str.casefold)
+        self.tree = tree
+        self.rows = []           # per listbox row: "random", None (header) or a build name
 
         self.root = tk.Tk()
         self.root.title("StarCraft Build")
-        self.root.geometry("560x520")
+        self.root.geometry("560x680")
         self.root.attributes("-topmost", True)
 
         frame = tk.Frame(self.root, padx=12, pady=12)
@@ -258,28 +336,52 @@ class Selector:
         scrollbar.pack(side="right", fill="y")
         self.listbox.config(yscrollcommand=scrollbar.set)
 
-        self.listbox.insert("end", RANDOM_LABEL)
-        for name in self.names:
-            self.listbox.insert("end", name)
+        background = self.listbox.cget("background")
 
-        if self.names:
-            self.listbox.selection_set(0)
-            self.listbox.activate(0)
-            self.listbox.focus_set()
+        self._add(RANDOM_LABEL, "random")
+        for matchup, groups in tree.items():
+            color = HEADER_COLORS.get(matchup, "#555555")
+            count = sum(len(names) for names in groups.values())
+            self._add("", None)
+            self._header(f"{matchup}  ({count})", color, background)
+            for group, names in groups.items():
+                self._header(f"    {group}", "#777777", background)
+                for name in names:
+                    self._add(f"        {display.get(name, name)}", name)
+
+        self.listbox.selection_set(0)
+        self.listbox.activate(0)
+        self.listbox.focus_set()
 
         self.listbox.bind("<Double-1>", self.select)
         self.listbox.bind("<Return>", self.select)
         self.root.bind("<Escape>", lambda _e: self.root.destroy())
 
+    def _add(self, text, value):
+        self.listbox.insert("end", text)
+        self.rows.append(value)
+        return len(self.rows) - 1
+
+    def _header(self, text, color, background):
+        index = self._add(text, None)
+        self.listbox.itemconfig(
+            index,
+            fg=color,
+            selectforeground=color,
+            selectbackground=background,
+        )
+
     def select(self, _event=None):
         selection = self.listbox.curselection()
         if not selection:
             return
-        index = selection[0]
-        if index == 0:
-            self.result = random.choice(self.names)
+        value = self.rows[selection[0]]
+        if value is None:            # header / spacer row
+            return
+        if value == "random":
+            self.result = pick_random(self.tree)
         else:
-            self.result = self.names[index - 1]
+            self.result = value
         self.root.destroy()
 
     def run(self):
@@ -719,7 +821,7 @@ def main():
         return 1
 
     if args.build is None:
-        build_name = Selector(canvas.builds).run()
+        build_name = Selector(canvas.tree(), canvas.display).run()
         if build_name is None:
             return 0
     else:
@@ -731,7 +833,12 @@ def main():
                 print(f"  {name}")
             return 1
 
-    print(f"Build: {build_name}", flush=True)
+    print(
+        f"Build: {canvas.matchups.get(build_name, OTHER)}"
+        f" > {canvas.groups.get(build_name, NO_GROUP)}"
+        f" > {canvas.display.get(build_name, build_name)}",
+        flush=True,
+    )
 
     # Let Ctrl+C in the console kill the overlay immediately.
     signal.signal(signal.SIGINT, signal.SIG_DFL)

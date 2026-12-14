@@ -1,1 +1,40 @@
-{}
+{
+	"nodes":[
+		{"id":"40e400e550797b90","x":-96,"y":-40,"width":736,"height":1397,"color":"3","type":"group","label":"4 gate"},
+		{"id":"5dd97428c661a81c","type":"text","text":"7 - 0:28 - pylon 1","x":-69,"y":61,"width":250,"height":60},
+		{"id":"6bb0897fa19445af","x":-65,"y":-20,"width":250,"height":60,"type":"text","text":"[[Snow vs YSC PL 26.11.20 2]]"},
+		{"id":"3983f3c27feb7292","x":-69,"y":140,"width":250,"height":60,"type":"text","text":"9 - 0:53 - gate 1"},
+		{"id":"553d38040017bd69","x":-69,"y":231,"width":250,"height":60,"type":"text","text":"10 - 1:37 - assimilator"},
+		{"id":"6b67cf76e5fa54e0","x":-67,"y":313,"width":250,"height":60,"type":"text","text":"11 - 1:19 - gate 2"},
+		{"id":"6ec7919f13091795","x":-69,"y":400,"width":250,"height":60,"type":"text","text":"12 - 1:35 - cyber"},
+		{"id":"836056e1ed8f6529","x":-71,"y":480,"width":250,"height":60,"type":"text","text":"15 - 1:53 - pylon 2"},
+		{"id":"da31f2161e3a7011","x":-73,"y":554,"width":250,"height":60,"type":"text","text":"23 - 2:24 - pylon 4"},
+		{"id":"04c0ca265c8da61c","x":-71,"y":635,"width":250,"height":60,"type":"text","text":"24 - 2:54 - gate 3, gate 4"},
+		{"id":"797c2ac1883e35a1","x":-74,"y":720,"width":250,"height":60,"type":"text","text":"3:16 - pylon 5"},
+		{"id":"c91884580bc98bb5","x":-74,"y":880,"width":250,"height":60,"type":"text","text":"5:53 - nexus 2"},
+		{"id":"65b9b9f6d55867a4","x":-76,"y":796,"width":250,"height":60,"type":"text","text":"4:37 - forge"},
+		{"id":"a859d7606daa70de","x":-75,"y":959,"width":250,"height":60,"type":"text","text":"7:12 - cannon in nat"},
+		{"id":"e57c217fa38715fc","x":-74,"y":1041,"width":250,"height":60,"type":"text","text":"7:57 - gate 5, gate 6"},
+		{"id":"1bacb84a8c49ac28","x":-72,"y":1122,"width":250,"height":60,"type":"text","text":"9:53 - assimilator 2"},
+		{"id":"f78509f39a45fc8c","x":-68,"y":1203,"width":250,"height":60,"type":"text","text":"11:35 - nexus 3, gate 7, gate 8. citadel"},
+		{"id":"cc43157418d2920f","x":-71,"y":1277,"width":250,"height":60,"type":"text","text":"finished"}
+	],
+	"edges":[
+		{"id":"777fb6d1ea996e1e","fromNode":"6bb0897fa19445af","fromSide":"bottom","toNode":"5dd97428c661a81c","toSide":"top"},
+		{"id":"66192564073f8764","fromNode":"5dd97428c661a81c","fromSide":"bottom","toNode":"3983f3c27feb7292","toSide":"top"},
+		{"id":"4e55dcaa15f9f471","fromNode":"3983f3c27feb7292","fromSide":"bottom","toNode":"553d38040017bd69","toSide":"top"},
+		{"id":"1cddd6af94d4c46b","fromNode":"553d38040017bd69","fromSide":"bottom","toNode":"6b67cf76e5fa54e0","toSide":"top"},
+		{"id":"dcac59fb572e226a","fromNode":"6b67cf76e5fa54e0","fromSide":"bottom","toNode":"6ec7919f13091795","toSide":"top"},
+		{"id":"14c967b088e6f247","fromNode":"6ec7919f13091795","fromSide":"bottom","toNode":"836056e1ed8f6529","toSide":"top"},
+		{"id":"55ae8d64becd9bcd","fromNode":"836056e1ed8f6529","fromSide":"bottom","toNode":"da31f2161e3a7011","toSide":"top"},
+		{"id":"6f01fcc62f3912f4","fromNode":"da31f2161e3a7011","fromSide":"bottom","toNode":"04c0ca265c8da61c","toSide":"top"},
+		{"id":"9fdf6a678586d345","fromNode":"04c0ca265c8da61c","fromSide":"bottom","toNode":"797c2ac1883e35a1","toSide":"top"},
+		{"id":"afbe1b37e59950cb","fromNode":"797c2ac1883e35a1","fromSide":"bottom","toNode":"65b9b9f6d55867a4","toSide":"top"},
+		{"id":"b257a68c2c825b17","fromNode":"65b9b9f6d55867a4","fromSide":"bottom","toNode":"c91884580bc98bb5","toSide":"top"},
+		{"id":"51e073e81ce90575","fromNode":"c91884580bc98bb5","fromSide":"bottom","toNode":"a859d7606daa70de","toSide":"top"},
+		{"id":"5d86241465e6e9f8","fromNode":"a859d7606daa70de","fromSide":"bottom","toNode":"e57c217fa38715fc","toSide":"top"},
+		{"id":"60e173dfd4b7b616","fromNode":"e57c217fa38715fc","fromSide":"bottom","toNode":"1bacb84a8c49ac28","toSide":"top"},
+		{"id":"dc197bb6e76bf1a3","fromNode":"1bacb84a8c49ac28","fromSide":"bottom","toNode":"f78509f39a45fc8c","toSide":"top"},
+		{"id":"0fd6115019763938","fromNode":"f78509f39a45fc8c","fromSide":"bottom","toNode":"cc43157418d2920f","toSide":"top"}
+	]
+}

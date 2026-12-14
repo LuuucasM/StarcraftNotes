@@ -6,7 +6,9 @@ Link to game:
 
 Map: 
 
-Player BO: 
+Player Opener:
+
+Player Early Game Strat: 
 
 Player Mid Game Strat: 
 

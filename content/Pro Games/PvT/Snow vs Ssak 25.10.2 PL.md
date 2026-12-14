@@ -10,7 +10,7 @@ Link to game: https://www.youtube.com/live/5FdGIWS9g-4?si=5wOfmavGeMUNr23y&t=607
 
 Map: [[Dominator]]
 
-Snow BO: [[no zealot no range expand obs]]
+Snow BO: [[19 nexus]]
 
 ### Game Notes
 - [[GAME NOTES TODO]]

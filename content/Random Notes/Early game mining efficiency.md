@@ -1,3 +1,4 @@
+#Mining
 
 ![[mineral mining.png]]
 
